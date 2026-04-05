@@ -269,6 +269,10 @@ export function Rating({
       <span
         className={`${css.simpleStarRating} ${className}`}
         style={{
+          position: 'relative',
+          display: 'inline-block',
+          overflow: 'hidden',
+          whiteSpace: 'nowrap',
           cursor: readonly ? '' : 'pointer',
           ...style
         }}
@@ -281,6 +285,7 @@ export function Rating({
         <span
           className={`${css.emptyIcons} ${emptyClassName}`}
           style={{
+            display: 'inline-block',
             color: emptyColor,
             ...emptyStyle
           }}
@@ -303,6 +308,11 @@ export function Rating({
         <span
           className={`${css.fillIcons} ${fillClassName}`}
           style={{
+            position: 'absolute',
+            top: 0,
+            overflow: 'hidden',
+            display: 'inline-block',
+            whiteSpace: 'nowrap',
             [rtl ? 'right' : 'left']: 0,
             color: ratingArray(fillColorArray) || fillColor,
             transition: transition ? 'width .2s ease, color .2s ease' : '',
