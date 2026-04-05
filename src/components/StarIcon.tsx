@@ -19,7 +19,7 @@ export function StarIcon({
   return (
     <svg
       className={SVGclassName}
-      style={SVGstyle}
+      style={{ display: 'inline-block', ...SVGstyle }}
       stroke={SVGstrokeColor}
       fill='currentColor'
       strokeWidth={SVGstorkeWidth}
