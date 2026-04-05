@@ -265,16 +265,22 @@ export function Rating({
   }, [hoverValue, renderValue, ratingValue, initialValue, localRating])
 
   return (
-    <span className={css.starRatingWrap} style={{ direction: `${rtl ? 'rtl' : 'ltr'}` }}>
+    <span
+      className={css.starRatingWrap}
+      style={{ display: 'inline-block', touchAction: 'none', direction: `${rtl ? 'rtl' : 'ltr'}` }}
+    >
       <span
         className={`${css.simpleStarRating} ${className}`}
         style={{
+          ...style,
           position: 'relative',
           display: 'inline-block',
           overflow: 'hidden',
           whiteSpace: 'nowrap',
+          verticalAlign: 'middle',
           cursor: readonly ? '' : 'pointer',
-          ...style
+          touchAction: 'none',
+          userSelect: 'none',
         }}
         onPointerMove={readonly ? undefined : handlePointerMove}
         onPointerEnter={readonly ? undefined : handlePointerEnter}
@@ -285,9 +291,9 @@ export function Rating({
         <span
           className={`${css.emptyIcons} ${emptyClassName}`}
           style={{
+            ...emptyStyle,
             display: 'inline-block',
             color: emptyColor,
-            ...emptyStyle
           }}
         >
           {[...Array(iconsCount)].map((_, index) => (
@@ -308,16 +314,16 @@ export function Rating({
         <span
           className={`${css.fillIcons} ${fillClassName}`}
           style={{
+            ...fillStyle,
             position: 'absolute',
             top: 0,
+            [rtl ? 'right' : 'left']: 0,
             overflow: 'hidden',
             display: 'inline-block',
             whiteSpace: 'nowrap',
-            [rtl ? 'right' : 'left']: 0,
             color: ratingArray(fillColorArray) || fillColor,
             transition: transition ? 'width .2s ease, color .2s ease' : '',
             width: `${valuePercentage}%`,
-            ...fillStyle
           }}
           title={allowTitleTag ? `${ratingRenderValues} ${titleSeparator} ${iconsCount}` : undefined}
         >
